@@ -29,6 +29,7 @@ CASKS=(
   "nikitabobko/tap/aerospace"
   "azure-cli"
   "gcloud-cli"
+  "karabiner-elements"
 )
 
 FORMULAE=(

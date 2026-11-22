@@ -45,6 +45,7 @@ brew install --cask visual-studio-code
 brew install --cask zed
 brew install --cask font-jetbrains-mono-nerd-font
 brew install --cask nikitabobko/tap/aerospace
+brew install --cask karabiner-elements
 
 # Terminal - CLI utilities
 brew install zsh

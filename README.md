@@ -1,6 +1,9 @@
 # dotfiles
 
-Personal workstation configuration managed with [GNU Stow](https://www.gnu.org/software/stow/).
+## Inspiration
+
+- [omerxx dotfiles](https://github.com/omerxx/dotfiles)
+- [Sin-cy dotfiles](https://github.com/Sin-cy/dotfiles)
 
 ## Installation
 
