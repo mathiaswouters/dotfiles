@@ -222,3 +222,4 @@ podman info
 - **VS Code**:
   - use JetBrains mono as font
   - ...
+- **Hammerspoon**: enable accessibility
