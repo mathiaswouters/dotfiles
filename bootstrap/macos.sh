@@ -30,6 +30,7 @@ CASKS=(
   "azure-cli"
   "gcloud-cli"
   "karabiner-elements"
+  "hammerspoon"
 )
 
 FORMULAE=(

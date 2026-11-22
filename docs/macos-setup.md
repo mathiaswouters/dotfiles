@@ -46,6 +46,7 @@ brew install --cask zed
 brew install --cask font-jetbrains-mono-nerd-font
 brew install --cask nikitabobko/tap/aerospace
 brew install --cask karabiner-elements
+brew install --cask hammerspoon
 
 # Terminal - CLI utilities
 brew install zsh
