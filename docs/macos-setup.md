@@ -30,6 +30,8 @@ eval "$(/opt/homebrew/bin/brew shellenv zsh)"
 ```bash
 # GUI Apps
 brew install --cask brave-browser
+brew install --cask zen
+brew install --cask helium-browser
 brew install --cask ghostty
 brew install --cask bitwarden
 brew install --cask obsidian

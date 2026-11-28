@@ -12,6 +12,8 @@ TAPS=(
 
 CASKS=(
   "brave-browser"
+  "zen"
+  "helium-browser"
   "ghostty"
   "bitwarden"
   "obsidian"
