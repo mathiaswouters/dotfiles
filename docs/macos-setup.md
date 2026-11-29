@@ -1,13 +1,5 @@
 # macOS Setup
 
-## Inspiration
-
-- [DevOps Toolbox YouTube](https://www.youtube.com/@devopstoolbox/videos)
-- [DevOps Toolbox dotfiles](https://github.com/omerxx/dotfiles)
-- [Sin-cy dotfiles](https://github.com/Sin-cy/dotfiles/tree/main)
-
----
-
 ## 1. Installation
 
 ### 1.1 Bootstrap
@@ -110,7 +102,7 @@ zoxide    # cd replacement
 superfile # Terminal file manager
 ```
 
-### 1.3 Language runtimes (mise)
+<!-- ### 1.3 Language runtimes (mise)
 
 ```bash
 mise use --global node@lts
@@ -118,7 +110,7 @@ mise use --global python@latest
 mise use --global go@latest
 ```
 
-`latest` is convenient but not reproducible. Pin a version if you need the same environment later.
+`latest` is convenient but not reproducible. Pin a version if you need the same environment later. -->
 
 ### 1.4 Default shell (Homebrew zsh)
 
@@ -134,79 +126,47 @@ sudo chsh -s "$BREW_ZSH" "$(id -un)"
 
 Optional: the system zsh also works fine with the `.zshrc` in this repo.
 
-### 1.5 Deploy dotfiles (GNU Stow)
-
-Do this **after** 1.2, because Stow itself is installed through Homebrew.
-
-Each top-level folder in the repo is a Stow package that mirrors the home directory. Not every folder is a package (`docs/` is not).
-
-| Package | Platform |
-| --- | --- |
-| `zsh`, `ghostty`, `starship`, `atuin` | all |
-| `aerospace`, `hammerspoon` | macOS only |
-
-**1. Preview** (changes nothing):
+### 1.5 Hammerspoon
 
 ```bash
-cd ~/Developer/dotfiles   # wherever you cloned the repo
-stow --dir="$PWD" --target="$HOME" --simulate --verbose \
-  zsh ghostty starship atuin aerospace hammerspoon
-```
-
-**2. Move existing files out of the way.** Stow never overwrites real files. If the preview prints `cannot stow ... over existing target ...`, move those files to a backup folder (this one-liner does it for every conflict):
-
-```bash
-backup="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
-stow --dir="$PWD" --target="$HOME" --simulate \
-  zsh ghostty starship atuin aerospace hammerspoon 2>&1 \
-  | sed -n 's/.*over existing target \(.*\) since.*/\1/p' \
-  | while read -r target; do
-      mkdir -p "$backup/$(dirname "$target")"
-      mv "$HOME/$target" "$backup/$target"
-      echo "Moved ~/$target -> $backup/$target"
-    done
-```
-
-Typical conflicts: `~/.config/atuin/config.toml` (atuin creates a default config the first time your shell runs it) and a default `~/.zshrc`.
-
-**3. Stow:**
-
-```bash
-stow --dir="$PWD" --target="$HOME" --verbose \
-  zsh ghostty starship atuin aerospace hammerspoon
-```
-
-**4. Point Hammerspoon at the config:**
-
-```bash
+log "Configuring Hammerspoon config path"
 defaults write org.hammerspoon.Hammerspoon MJConfigFile "$HOME/.config/hammerspoon/init.lua"
 ```
 
-Recent Hammerspoon versions may find `~/.config/hammerspoon/init.lua` on their own; try without this command first. Hammerspoon downloads its Spoons into that same folder, so keep `hammerspoon/.config/hammerspoon/Spoons/` in `.gitignore`.
+---
 
-**Useful Stow commands:**
+## 2. Dotfiles
 
 ```bash
-stow --dir="$PWD" --target="$HOME" --restow zsh    # after adding/moving files in a package
-stow --dir="$PWD" --target="$HOME" --delete zsh    # remove a package's links
+# AeroSpace
+stow -v --adopt aerospace
+
+# Atuin
+stow -v --adopt atuin
+
+# Ghostty
+stow -v --adopt ghostty
+
+# Hammerspoon
+stow -v --adopt hammerspoon
+
+# Starship
+stow -v --adopt starship
+
+# Zsh
+stow -v --adopt zsh
 ```
-
-Editing a stowed file (through the repo or through `~`) changes the same file, so there is no need to stow again.
-
-### 1.6 Later: turning this into scripts
-
-Once everything is set up the way you want, `brew bundle dump --file=Brewfile` records what is installed, and sections 1.1 to 1.5 are the order a script would run them in.
 
 ---
 
-## 2. Configuration
+## 3. Configuration
 
 - Cleanup dock
 - Open all apps and set everything up (like logging in) + customize dock
 
-### 2.1 System Settings:
+### 3.1 System Settings:
 
-#### 2.1.1 General
+#### 3.1.1 General
 - `AutoFill & Passwords` --> Disable `AutoFill from Passwords`
 - `Login Items & Extensions`:
   - AeroSpace
@@ -214,7 +174,7 @@ Once everything is set up the way you want, `brew bundle dump --file=Brewfile` r
   - Raycast
   - Vorssaint
 
-#### 2.1.2 Desktop & Dock
+#### 3.1.2 Desktop & Dock
 - Make Dock size smaller
 - Enable: `Minimize windows into application icon`
 - Enable: `Automatically hide and show the Dock`
@@ -226,21 +186,21 @@ Once everything is set up the way you want, `brew bundle dump --file=Brewfile` r
 - Disable: `Show Widgets On Desktop` & `Show Widgets In Stage Manager`
 - Change: `Default web browser to Brave`
 
-#### 2.1.3 Menu Bar
+#### 3.1.3 Menu Bar
 - Customize Menu Bar
 - ...
 - Battery -> Show percentage ???
 
-#### 2.1.4 Wallpaper
+#### 3.1.4 Wallpaper
 - Change wallpaper
 
-#### 2.1.5 Notifications
+#### 3.1.5 Notifications
 - Configure everything
 
-#### 2.1.6 Mouse
+#### 3.1.6 Mouse
 - Disable `Natural scrolling`
 
-### 2.2 Finder
+### 3.2 Finder
 - Top bar --> View --> Show Path Bar + Show Status Bar
 - Create `Developer` folder
 
@@ -253,9 +213,9 @@ Open finder settings: `COMMAND + ,`
 - Keep folders on top: `In windows when sorting by name`
 - When performing a search: `Search the Current Folder`
 
-### 2.3 Development Environment
+### 3.3 Development Environment
 
-#### 2.3.1 SSH
+#### 3.3.1 SSH
 
 - GitHub:
   - Generate SSH key: `ssh-keygen -t ed25519 -C "your_email@example.com" -f ~/.ssh/id_ed25519_github`
@@ -282,7 +242,7 @@ Open finder settings: `COMMAND + ,`
     IdentitiesOnly yes
   ```
 
-#### 2.3.2 Git
+#### 3.3.2 Git
 
 ```bash
 git config --global user.name "Your Name"
@@ -292,16 +252,12 @@ git config --global core.editor nvim
 git config --global pull.rebase false
 ```
 
-#### 2.3.3 ...
-- dotfiles: see 1.5
-- terminal
-
-### 2.3.4 Start Colima & Docker
+### 3.3.3 Start Colima & Docker
 ```bash
 colima start
 ```
 
-### 2.3.5 Start the Podman machine
+### 3.3.4 Start the Podman machine
 ```bash
 podman machine init
 podman machine start
@@ -310,7 +266,7 @@ podman machine start
 podman info
 ```
 
-### 2.4 App configuration
+### 3.4 App configuration
 - **Brave**: make brave default browser
 - **VS Code**:
   - use JetBrains mono as font
