@@ -23,6 +23,10 @@ xcode-select --install || true
 echo >> /Users/$USER/.zprofile
 echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' >> /Users/$USER/.zprofile
 eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+
+# Disable analytics and update
+brew analytics off
+brew update
 ```
 
 ### 1.2 Install apps and packages
@@ -105,6 +109,93 @@ bat       # cat replacement
 zoxide    # cd replacement
 superfile # Terminal file manager
 ```
+
+### 1.3 Language runtimes (mise)
+
+```bash
+mise use --global node@lts
+mise use --global python@latest
+mise use --global go@latest
+```
+
+`latest` is convenient but not reproducible. Pin a version if you need the same environment later.
+
+### 1.4 Default shell (Homebrew zsh)
+
+```bash
+BREW_ZSH="$(brew --prefix)/bin/zsh"
+
+# Allow the Homebrew zsh as a login shell (once)
+grep -Fqx "$BREW_ZSH" /etc/shells || echo "$BREW_ZSH" | sudo tee -a /etc/shells
+
+# Make it the login shell
+sudo chsh -s "$BREW_ZSH" "$(id -un)"
+```
+
+Optional: the system zsh also works fine with the `.zshrc` in this repo.
+
+### 1.5 Deploy dotfiles (GNU Stow)
+
+Do this **after** 1.2, because Stow itself is installed through Homebrew.
+
+Each top-level folder in the repo is a Stow package that mirrors the home directory. Not every folder is a package (`docs/` is not).
+
+| Package | Platform |
+| --- | --- |
+| `zsh`, `ghostty`, `starship`, `atuin` | all |
+| `aerospace`, `hammerspoon` | macOS only |
+
+**1. Preview** (changes nothing):
+
+```bash
+cd ~/Developer/dotfiles   # wherever you cloned the repo
+stow --dir="$PWD" --target="$HOME" --simulate --verbose \
+  zsh ghostty starship atuin aerospace hammerspoon
+```
+
+**2. Move existing files out of the way.** Stow never overwrites real files. If the preview prints `cannot stow ... over existing target ...`, move those files to a backup folder (this one-liner does it for every conflict):
+
+```bash
+backup="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
+stow --dir="$PWD" --target="$HOME" --simulate \
+  zsh ghostty starship atuin aerospace hammerspoon 2>&1 \
+  | sed -n 's/.*over existing target \(.*\) since.*/\1/p' \
+  | while read -r target; do
+      mkdir -p "$backup/$(dirname "$target")"
+      mv "$HOME/$target" "$backup/$target"
+      echo "Moved ~/$target -> $backup/$target"
+    done
+```
+
+Typical conflicts: `~/.config/atuin/config.toml` (atuin creates a default config the first time your shell runs it) and a default `~/.zshrc`.
+
+**3. Stow:**
+
+```bash
+stow --dir="$PWD" --target="$HOME" --verbose \
+  zsh ghostty starship atuin aerospace hammerspoon
+```
+
+**4. Point Hammerspoon at the config:**
+
+```bash
+defaults write org.hammerspoon.Hammerspoon MJConfigFile "$HOME/.config/hammerspoon/init.lua"
+```
+
+Recent Hammerspoon versions may find `~/.config/hammerspoon/init.lua` on their own; try without this command first. Hammerspoon downloads its Spoons into that same folder, so keep `hammerspoon/.config/hammerspoon/Spoons/` in `.gitignore`.
+
+**Useful Stow commands:**
+
+```bash
+stow --dir="$PWD" --target="$HOME" --restow zsh    # after adding/moving files in a package
+stow --dir="$PWD" --target="$HOME" --delete zsh    # remove a package's links
+```
+
+Editing a stowed file (through the repo or through `~`) changes the same file, so there is no need to stow again.
+
+### 1.6 Later: turning this into scripts
+
+Once everything is set up the way you want, `brew bundle dump --file=Brewfile` records what is installed, and sections 1.1 to 1.5 are the order a script would run them in.
 
 ---
 
@@ -202,7 +293,7 @@ git config --global pull.rebase false
 ```
 
 #### 2.3.3 ...
-- dotfiles
+- dotfiles: see 1.5
 - terminal
 
 ### 2.3.4 Start Colima & Docker

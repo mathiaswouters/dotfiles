@@ -1,1 +1,4 @@
 .DS_Store
+
+# Hammerspoon downloads Spoons into its config folder
+hammerspoon/.config/hammerspoon/Spoons/
