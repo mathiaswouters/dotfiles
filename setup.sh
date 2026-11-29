@@ -133,9 +133,9 @@ deploy_dotfiles() {
   local package
 
   # AeroSpace is a macOS window manager; the other packages are cross-platform.
-  packages=(zsh ghostty starship)
+  packages=(zsh ghostty starship atuin)
   if [[ "$OS_TYPE" == "macos" ]]; then
-    packages+=(aerospace)
+    packages+=(aerospace hammerspoon)
   fi
 
   local available_packages=()

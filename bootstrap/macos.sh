@@ -194,6 +194,14 @@ for cask in "${CASKS[@]}"; do
   fi
 done
 
+log "Configuring Hammerspoon config path"
+HS_CONFIG="$HOME/.config/hammerspoon/init.lua"
+if [[ "$DRY_RUN" == true ]]; then
+  printf 'Dry run: defaults write org.hammerspoon.Hammerspoon MJConfigFile "%s"\n' "$HS_CONFIG"
+else
+  defaults write org.hammerspoon.Hammerspoon MJConfigFile "$HS_CONFIG"
+fi
+
 log "Configuring the default Zsh shell"
 BREW_ZSH="$BREW_PREFIX/bin/zsh"
 if [[ -x "$BREW_ZSH" ]]; then
