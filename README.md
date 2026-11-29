@@ -1,5 +1,7 @@
 # dotfiles
 
+Document what I use each app for. Because some apps can do the same thing.
+
 ## Inspiration
 
 - [omerxx dotfiles](https://github.com/omerxx/dotfiles)

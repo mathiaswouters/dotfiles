@@ -141,7 +141,7 @@ defaults write org.hammerspoon.Hammerspoon MJConfigFile "~/.config/hammerspoon/i
 stow -v --adopt aerospace
 
 # Atuin
-stow -v --adopt atuin # --> PROBLEM NOT WORKING COPRRECTLY !!!!!
+stow -v --adopt atuin # !!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 # Ghostty
 stow -v --adopt ghostty
@@ -154,7 +154,12 @@ stow -v --adopt starship
 
 # Zsh
 stow -v --adopt zsh
+
+# Karabiner
+stow -v --adopt karabiner # !!!!!!!!!!!!!!!!!!!!!!!!!!!!
 ```
+
+**Atuin and Karabiner stow doesnt work because there is already a config file by default --> maybe look at order of doing dotfiles and installs and ...**
 
 ---
 
@@ -167,11 +172,30 @@ stow -v --adopt zsh
 
 #### 3.1.1 General
 - `AutoFill & Passwords` --> Disable `AutoFill from Passwords`
-- `Login Items & Extensions`:
+
+- `Login Items` --> `Open at Login`:
   - AeroSpace
+  - Hammerspoon
   - macshot
   - Raycast
   - Vorssaint
+
+- `Login Items` --> `Open at Login`:
+  - Ghostty
+  - Hammerspoon
+  - Karabiner-Elements Non-Privileged Agents v2
+  - Karabiner-Elements Privileged Agents v2
+  - Logi Options+
+  - Logitech
+  - macshot
+  - Nordvpn
+  - Obsidian
+  - Raycast
+  - Spotify
+  - Visual Studion Code
+  - Vorssaint
+
+- `Login Items` --> `Extensions` --> `.Karabiner-VirtualHIDDevice-Manager`: allow Driver Extension
 
 #### 3.1.2 Desktop & Dock
 - Make Dock size smaller
@@ -271,3 +295,4 @@ podman info
   - use JetBrains mono as font
   - ...
 - **Hammerspoon**: enable accessibility
+- **Karabiner**: enable accessibility
