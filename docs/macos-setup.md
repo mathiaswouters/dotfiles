@@ -129,8 +129,7 @@ Optional: the system zsh also works fine with the `.zshrc` in this repo.
 ### 1.5 Hammerspoon
 
 ```bash
-log "Configuring Hammerspoon config path"
-defaults write org.hammerspoon.Hammerspoon MJConfigFile "$HOME/.config/hammerspoon/init.lua"
+defaults write org.hammerspoon.Hammerspoon MJConfigFile "~/.config/hammerspoon/init.lua"
 ```
 
 ---
@@ -142,7 +141,7 @@ defaults write org.hammerspoon.Hammerspoon MJConfigFile "$HOME/.config/hammerspo
 stow -v --adopt aerospace
 
 # Atuin
-stow -v --adopt atuin
+stow -v --adopt atuin # --> PROBLEM NOT WORKING COPRRECTLY !!!!!
 
 # Ghostty
 stow -v --adopt ghostty
