@@ -149,14 +149,17 @@ stow -v --adopt ghostty
 # Hammerspoon
 stow -v --adopt hammerspoon
 
+# Karabiner
+stow -v --adopt karabiner # !!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+# Starship
+stow -v --adopt nvim
+
 # Starship
 stow -v --adopt starship
 
 # Zsh
 stow -v --adopt zsh
-
-# Karabiner
-stow -v --adopt karabiner # !!!!!!!!!!!!!!!!!!!!!!!!!!!!
 ```
 
 **Atuin and Karabiner stow doesnt work because there is already a config file by default --> maybe look at order of doing dotfiles and installs and ...**
