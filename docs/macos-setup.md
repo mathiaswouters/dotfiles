@@ -24,9 +24,6 @@ brew update
 ### 1.2 Install apps and packages
 
 ```bash
-# Work Apps
-brew install --cask microsoft-outlook
-
 # GUI Apps
 brew install --cask brave-browser
 brew install --cask zen
