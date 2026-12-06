@@ -158,6 +158,9 @@ stow -v --adopt nvim
 # Starship
 stow -v --adopt starship
 
+# Tmux
+stow -v --adopt tmux
+
 # Zsh
 stow -v --adopt zsh
 ```
