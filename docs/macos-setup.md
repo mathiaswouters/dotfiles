@@ -65,6 +65,7 @@ brew install eza
 brew install bat
 brew install zoxide
 brew install superfile
+brew install zsh-syntax-highlighting
 
 # Dev tools
 brew install git

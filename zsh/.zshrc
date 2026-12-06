@@ -1,49 +1,138 @@
+# ==========================================
+# Zsh Configuration
+# ==========================================
 
+# Reevaluate prompt variables every time the prompt is displayed
+setopt prompt_subst
 
-# ------------------------------------------
-# Tool initializations
-# ------------------------------------------
+# Case-insensitive completion
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 
-# mise
-if command -v mise >/dev/null 2>&1; then
-  eval "$(mise activate zsh)"
+# Completion system
+autoload -Uz compinit
+compinit
+
+# Bash-style completion support (required by some tools)
+autoload -Uz bashcompinit
+bashcompinit
+
+# ==========================================
+# Completions
+# ==========================================
+
+# Kubernetes
+if command -v kubectl >/dev/null 2>&1; then
+    source <(kubectl completion zsh)
 fi
+
+# AWS CLI
+if command -v aws_completer >/dev/null 2>&1; then
+    complete -C "$(command -v aws_completer)" aws
+fi
+
+# ==========================================
+# Environment
+# ==========================================
 
 # Starship
-if command -v starship >/dev/null 2>&1; then
-  eval "$(starship init zsh)"
-  export STARSHIP_CONFIG=~/.config/starship/starship.toml
-fi
+export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
 
-# zoxide
-if command -v zoxide >/dev/null 2>&1; then
-  eval "$(zoxide init zsh)"
-fi
+# ==========================================
+# Aliases
+# ==========================================
 
-# atuin
-if command -v atuin >/dev/null 2>&1; then
-  export ATUIN_HOME="$HOME/.config/atuin"
-  eval "$(atuin init zsh)"
-fi
+# General
+alias cat='bat'
+alias grep='rg'
 
-# fzf
+# Git
+alias gc="git commit -m"
+alias gca="git commit -a -m"
+alias gp="git push origin HEAD"
+alias gpu="git pull origin"
+alias gst="git status"
+alias glog="git log --graph --topo-order --pretty='%w(100,0,6)%C(yellow)%h%C(bold)%C(black)%d %C(cyan)%ar %C(green)%an%n%C(bold)%C(white)%s %N' --abbrev-commit"
+alias gdiff="git diff"
+alias gco="git checkout"
+alias gb='git branch'
+alias gba='git branch -a'
+alias gadd='git add'
+alias ga='git add -p'
+alias gcoall='git checkout -- .'
+alias gr='git remote'
+alias gre='git reset'
+
+# Docker
+alias dco="docker compose"
+alias dps="docker ps"
+alias dpa="docker ps -a"
+alias dl="docker ps -l -q"
+alias dx="docker exec -it"
+
+# Eza
+alias ll="eza -l"
+alias tree="eza --tree"
+
+# ==========================================
+# FZF
+# ==========================================
+
 if command -v fzf >/dev/null 2>&1; then
-  source <(fzf --zsh)
+    export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
+    export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+    export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
+
+    export FZF_DEFAULT_OPTS="
+        --height 50%
+        --layout=reverse
+        --border
+    "
+
+    # File preview
+    export FZF_CTRL_T_OPTS="--preview 'bat --color=always --line-range :500 {}'"
+
+    # Directory preview
+    export FZF_ALT_C_OPTS="--preview 'eza --tree --color=always {} | head -200'"
+
+    source <(fzf --zsh)
 fi
 
+# ==========================================
+# Tool Initializations
+# ==========================================
 
+# mise - Runtime version management
+if command -v mise >/dev/null 2>&1; then
+    eval "$(mise activate zsh)"
+fi
 
+# zoxide - Smarter directory navigation
+if command -v zoxide >/dev/null 2>&1; then
+    eval "$(zoxide init zsh)"
+fi
 
-##################################################################################################################
+# atuin - Shell history
+if command -v atuin >/dev/null 2>&1; then
+    export ATUIN_HOME="$HOME/.config/atuin"
+    eval "$(atuin init zsh)"
+fi
 
-# Disable grep command to encourage using ripgrep (rg)
-grep() {
-  echo "Use rg instead" >&2
-  return 1
-}
+# Starship - Shell prompt
+if command -v starship >/dev/null 2>&1; then
+    eval "$(starship init zsh)"
+fi
 
-# Disable cd command to encourage using zoxide (z)
-cd() {
-  echo "Use z instead" >&2
-  return 1
-}
+# ==========================================
+# Zsh Plugins
+# ==========================================
+
+if command -v brew >/dev/null 2>&1; then
+
+    # Autosuggestions
+    [[ -f "$(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] &&
+        source "$(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+
+    # Syntax highlighting (load LAST)
+    [[ -f "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] &&
+        source "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+fi
