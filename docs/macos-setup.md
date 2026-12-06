@@ -153,8 +153,11 @@ stow -v --adopt hammerspoon
 # Karabiner
 stow -v --adopt karabiner # !!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-# Starship
+# nvim
 stow -v --adopt nvim
+
+# scripts
+# stow -v --adopt scripts
 
 # Starship
 stow -v --adopt starship
