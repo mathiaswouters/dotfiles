@@ -67,7 +67,7 @@ style = 'bold #bd93f9' # Dracula Purple
 format = '[$symbol$workspace( \($version\))]($style) '
 
 [kubernetes]
-disabled = false
+disabled = true 
 symbol = '󱃾 '
 style = 'bold #50fa7b' # Dracula Green
 # format = '[k8s:$context(\($namespace\))]($style) '
