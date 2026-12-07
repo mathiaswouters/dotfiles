@@ -1,4 +1,45 @@
 # ==========================================
+# Homebrew
+# ==========================================
+
+if [[ -x /opt/homebrew/bin/brew ]]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [[ -x /usr/local/bin/brew ]]; then
+    eval "$(/usr/local/bin/brew shellenv)"
+fi
+
+# ==========================================
+# Environment
+# ==========================================
+
+export LANG="en_US.UTF-8"
+export EDITOR="nvim"
+export VISUAL="nvim"
+
+export XDG_CONFIG_HOME="$HOME/.config"
+export GOPATH="$HOME/go"
+export KUBECONFIG="$HOME/.kube/config"
+export RIPGREP_CONFIG_PATH="$HOME/.config/ripgreprc"
+export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
+
+# ==========================================
+# PATH
+# ==========================================
+
+typeset -U PATH path
+
+path=(
+    "$HOME/.local/bin"
+    "$HOME/.vimpkg/bin"
+    "$GOPATH/bin"
+    /opt/homebrew/bin
+    /opt/homebrew/sbin
+    $path
+)
+
+export PATH
+
+# ==========================================
 # Zsh Configuration
 # ==========================================
 
