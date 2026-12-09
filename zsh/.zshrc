@@ -107,6 +107,7 @@ alias dl="docker ps -l -q"
 alias dx="docker exec -it"
 
 # Eza
+alias ls ="eza"
 alias ll="eza -l"
 alias tree="eza --tree"
 
