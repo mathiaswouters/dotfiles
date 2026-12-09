@@ -82,10 +82,6 @@ export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
 # Aliases
 # ==========================================
 
-# General
-alias cat='bat'
-alias grep='rg'
-
 # Git
 alias gc="git commit -m"
 alias gca="git commit -a -m"
