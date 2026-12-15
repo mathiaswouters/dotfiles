@@ -112,6 +112,16 @@ alias ll="eza -l"
 alias tree="eza --tree"
 
 # ==========================================
+# SSH
+# ==========================================
+
+# Use xterm-256color for SSH connections
+# Keep xterm-ghostty for local terminal sessions
+ssh() {
+    TERM=xterm-256color command ssh "$@"
+}
+
+# ==========================================
 # FZF
 # ==========================================
 
