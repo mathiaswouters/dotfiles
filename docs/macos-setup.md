@@ -39,6 +39,7 @@ brew install --cask vorssaint
 brew install --cask macshot
 brew install --cask spotify
 brew install --cask visual-studio-code
+brew install --cask sublime-text
 brew install --cask zed
 brew install --cask font-jetbrains-mono-nerd-font
 brew install --cask nikitabobko/tap/aerospace
