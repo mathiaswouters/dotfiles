@@ -184,3 +184,17 @@ if command -v brew >/dev/null 2>&1; then
     [[ -f "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] &&
         source "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 fi
+
+# ==========================================
+# AZSUB - Interactive Azure subscription picker
+# ==========================================
+
+azsub() {
+    local subscription
+    subscription=$(az account list --query "[].{Name:name, ID:id}" -o tsv | fzf)
+    [[ -z "$subscription" ]] && return
+
+    az account set --subscription "$(echo "$subscription" | awk '{print $NF}')"
+    az account show --query name -o tsv
+}
+
