@@ -67,14 +67,13 @@ style = 'bold #bd93f9' # Dracula Purple
 format = '[$symbol$workspace( \($version\))]($style) '
 
 [kubernetes]
-disabled = true 
+disabled = false
 symbol = '󱃾 '
 style = 'bold #50fa7b' # Dracula Green
-# format = '[k8s:$context(\($namespace\))]($style) '
 format = '[$symbol$context(\($namespace\))]($style) '
 contexts = [
-  { context_pattern = ".*prod.*", style = "bold #ff5555", context_alias = "PROD" }, # Turns Dracula Red on prod!
-  { context_pattern = "arn:aws:eks:.*:cluster/(?P<cluster>[\\w-]+)", context_alias = "$cluster" },
+  { context_pattern = "*prod*", style = "bold #ff5555", context_alias = "PROD" },
+  { context_pattern = "kubernetes-admin@kubernetes", context_alias = "local" },
 ]
 
 [aws]
@@ -88,13 +87,14 @@ format = '[$symbol(profile: "$profile" )(\(region: $region\) )]($style)'
 disabled = false
 symbol = '󱇶 '
 style = 'bold #8be9fd' # Dracula Cyan
-format = '[$symbol(account: "$account" )(\(project: $project\) )(\(region: $region\) )]($style)'
+# Outer ( ) hides the whole module (icon included) when no account/project/region is set
+format = '([$symbol(account: "$account" )(\(project: $project\) )(\(region: $region\) )]($style))'
 
 [azure]
 disabled = false
 symbol = '󰠅 '
 style = 'bold #8be9fd' # Dracula Cyan
-format = '[$symbol(subscription: "$subscription" )]($style)'
+format = '[$symbol($subscription) ]($style)'
 
 [cmd_duration]
 min_time = 2_000
