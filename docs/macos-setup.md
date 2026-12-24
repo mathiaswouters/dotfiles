@@ -45,9 +45,15 @@ brew install --cask font-jetbrains-mono-nerd-font
 brew install --cask nikitabobko/tap/aerospace
 brew install --cask karabiner-elements
 brew install --cask hammerspoon
+brew install --cask claude
+brew install --cask claude-code
+brew install --cask netbirdio/tap/netbird-ui
+brew install --cask freelens
+brew install skyhook-io/tap/radar
+brew install --cask postman
+brew install --cask rectangle
 
 # Terminal - CLI utilities
-brew install zsh
 brew install wget
 brew install tree
 brew install tmux
@@ -68,7 +74,6 @@ brew install superfile
 brew install zsh-syntax-highlighting
 
 # Dev tools
-brew install git
 brew install mise
 brew install docker
 brew install docker-compose
