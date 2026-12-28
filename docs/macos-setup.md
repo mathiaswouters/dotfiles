@@ -153,6 +153,9 @@ stow -v --adopt atuin # !!!!!!!!!!!!!!!!!!!!!!!!!!!!
 # Ghostty
 stow -v --adopt ghostty
 
+# Rex
+stow -v --adopt rex
+
 # Hammerspoon
 stow -v --adopt hammerspoon
 
