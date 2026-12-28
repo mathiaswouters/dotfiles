@@ -29,6 +29,7 @@ brew install --cask brave-browser
 brew install --cask firefox
 brew install --cask ghostty
 brew install --cask rex-app
+brew install --cask tailscale-app
 brew install --cask bitwarden
 brew install --cask obsidian
 brew install --cask nordvpn
