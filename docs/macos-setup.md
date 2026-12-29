@@ -77,11 +77,7 @@ brew install zsh-syntax-highlighting
 
 # Dev tools
 brew install mise
-brew install docker
-brew install docker-compose
-brew install podman
-brew install podman-compose
-brew install colima
+brew install orbstack
 brew install kubernetes-cli
 brew install helm
 brew install talosctl
@@ -293,20 +289,6 @@ git config --global user.email "your@email.com"
 git config --global init.defaultBranch main
 git config --global core.editor nvim
 git config --global pull.rebase false
-```
-
-### 3.3.3 Start Colima & Docker
-```bash
-colima start
-```
-
-### 3.3.4 Start the Podman machine
-```bash
-podman machine init
-podman machine start
-
-# verify podman
-podman info
 ```
 
 ### 3.4 App configuration
